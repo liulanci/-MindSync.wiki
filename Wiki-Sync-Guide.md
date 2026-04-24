@@ -1,92 +1,94 @@
-# GitHub Wiki 同步指南 | GitHub Wiki Sync Guide
+# 📖 Wiki 同步指南 | Wiki Sync Guide
 
-## 问题描述 | Problem Description
+## 🎯 目的 | Purpose
 
-GitCode 上的 Wiki 页面 (`https://gitcode.com/lanci888/MindSync/wiki`) 目前为空，这是因为该 Wiki 是从 GitHub 自动同步的，而 GitHub 仓库的 Wiki 功能尚未启用或内容为空。
+本指南教您如何更新和同步灵犀/MindSync 的 Wiki 文档，确保 GitHub 和 GitCode 上的 Wiki 内容保持一致。
 
-## 解决方案 | Solution
+---
 
-### 步骤1：启用 GitHub 仓库的 Wiki 功能
-1. 访问 GitHub 仓库：`https://github.com/liulanci/-MindSync`
-2. 点击仓库顶部的 **Settings** 选项卡
-3. 在左侧菜单中找到 **Features** 部分
-4. 找到 **Wikis** 选项，确保其处于启用状态（勾选复选框）
-5. 点击 **Save** 保存设置
+## 🔄 同步步骤 | Sync Steps
 
-### 步骤2：将本地 Wiki 文档推送到 GitHub Wiki
-启用 Wiki 功能后，GitHub 会自动创建一个专用的 Wiki 仓库。您可以使用以下命令将本地 `docs/` 目录中的文档推送到 Wiki 仓库：
+### 第一步：准备工作
+1. 确保您已安装 Git
+2. 确保您对 GitHub 仓库有写入权限
 
+### 第二步：克隆 Wiki 仓库
+打开命令提示符（CMD）或 PowerShell，运行：
 ```bash
-# 克隆 Wiki 仓库（如果尚未克隆）
 git clone https://github.com/liulanci/-MindSync.wiki.git
-
-# 进入 Wiki 仓库目录
 cd -MindSync.wiki
+```
 
-# 将本地 docs 目录中的所有 .md 文件复制到 Wiki 仓库
-# 注意：确保不覆盖现有的 .git 目录
-cp -r ../docs/*.md .
+### 第三步：更新文档
+将您的 Markdown 文档复制到这个目录中：
+```bash
+# Windows
+Copy-Item "您的文档路径\*.md" .
 
-# 添加、提交并推送更改
+# macOS/Linux
+cp /path/to/your/docs/*.md .
+```
+
+### 第四步：提交并推送
+```bash
 git add .
-git commit -m "导入完整的 Wiki 文档，包括论文式技术白皮书"
+git commit -m "更新 Wiki 文档"
 git push origin master
 ```
 
-**注意**：如果 Wiki 仓库使用 `main` 分支而非 `master` 分支，请将上述命令中的 `master` 替换为 `main`。
+### 第五步：等待同步
+GitCode 会在 **5-10分钟内自动同步** GitHub Wiki 的内容。
 
-### 步骤3：验证 GitCode 同步
-GitCode 通常会在几分钟内自动同步 GitHub Wiki 的更改。同步后，您可以在 `https://gitcode.com/lanci888/MindSync/wiki` 查看完整的 Wiki 内容。
+---
 
-## 文档结构 | Document Structure
+## 🌐 访问链接
 
-本地 `docs/` 目录包含以下 Wiki 文档：
-
-| 文件 | 说明 |
+| 平台 | 链接 |
 |------|------|
-| `Home.md` | Wiki 首页，提供导航和项目概述 |
-| `Technical-Paper.md` | 论文式技术白皮书，详细阐述系统设计与实现 |
-| `Getting-Started.md` | 快速入门指南 |
-| `Installation-Guide.md` | 详细安装步骤 |
-| `User-Manual.md` | 用户手册 |
-| `API-Documentation.md` | API 接口文档 |
-| `Architecture-Design.md` | 系统架构设计 |
-| `Technical-Specifications.md` | 技术规范 |
-| `Brand-Slogans.md` | 品牌口号系统 |
-| `Verification-Report.md` | 代码质量验证报告 |
+| GitHub Wiki | `https://github.com/liulanci/-MindSync/wiki` |
+| GitCode Wiki | `https://gitcode.com/lanci888/MindSync/wiki` |
 
-## 故障排除 | Troubleshooting
+---
 
-1. **Wiki 仓库不存在**：确保已按照步骤1启用了 Wiki 功能。
-2. **推送权限不足**：确保您对 GitHub 仓库有写入权限。
-3. **GitCode 未同步**：GitCode 同步可能有延迟，请等待几分钟后刷新页面。
-4. **文件冲突**：如果 Wiki 仓库中已有文件，请先备份再覆盖。
+## 📁 文档结构
 
-## 自动化脚本（可选）| Automation Script (Optional)
-
-您可以使用以下 PowerShell 脚本自动执行上述步骤（需要 Git 和 GitHub CLI）：
-
-```powershell
-# 启用 Wiki 功能（需要 GitHub CLI 和认证）
-gh api -X PATCH /repos/liulanci/-MindSync -f has_wiki=true
-
-# 克隆 Wiki 仓库
-git clone https://github.com/liulanci/-MindSync.wiki.git
-cd -MindSync.wiki
-
-# 复制文档
-Copy-Item ..\docs\*.md .
-
-# 提交并推送
-git add .
-git commit -m "导入 Wiki 文档"
-git push origin master
+```
+Wiki 文档体系
+├── Home.md              # 🏠 首页导航
+├── Technical-Paper.md   # 🏛️ 技术白皮书
+├── Verification-Report.md # ✅ 验证报告
+├── Getting-Started.md   # 🚀 快速入门
+├── Installation-Guide.md # 📦 安装指南
+├── User-Manual.md       # 📖 用户手册
+├── API-Documentation.md # 🔌 API文档
+├── Architecture-Design.md # 🏗️ 架构设计
+├── Technical-Specifications.md # 📐 技术规范
+├── Brand-Slogans.md     # 🎯 品牌口号
+└── Wiki-Sync-Guide.md   # 🔄 同步指南
 ```
 
-**注意**：使用 GitHub CLI 需要先通过 `gh auth login` 登录。
+---
 
-## 结论 | Conclusion
+## 🚨 常见问题
 
-按照上述步骤操作后，GitHub Wiki 将包含完整的项目文档，GitCode 会自动同步这些内容，用户即可通过 `https://gitcode.com/lanci888/MindSync/wiki` 访问到“像论文一样的 Wiki”文档。
+| 问题 | 解决方法 |
+|------|----------|
+| **推送失败** | 检查网络连接和 GitHub 权限 |
+| **GitCode 没更新** | 等待 5-10 分钟刷新页面 |
+| **文件冲突** | 先运行 `git pull` 获取最新内容 |
+| **权限不足** | 确保您是仓库的管理员或有写入权限 |
 
-如有任何问题，请参考 GitHub 官方文档或联系仓库维护者。
+---
+
+## 💡 提示
+
+1. **文档格式**：所有文档使用 Markdown 格式（.md 文件）
+2. **命名规范**：文件名使用英文，用连字符分隔（如 `Getting-Started.md`）
+3. **双语支持**：文档支持中英双语对照
+4. **同步频率**：建议定期同步，保持内容最新
+
+---
+
+## 📞 联系我们
+
+如有任何问题，请联系仓库维护者。
